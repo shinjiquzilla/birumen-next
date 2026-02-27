@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ビルメンNEXT — 現場が作った、現場のための業務プラットフォーム</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #111111;
+    --dark: #1a1a1a;
+    --gray-900: #222222;
+    --gray-700: #555555;
+    --gray-500: #888888;
+    --gray-300: #cccccc;
+    --gray-100: #f2f2f2;
+    --white: #ffffff;
+    --accent: #e8e8e8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--black);
+    background: var(--white);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== NAVIGATION ===== */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gray-100);
+    transition: all 0.3s ease;
+  }
+
+  nav.scrolled {
+    box-shadow: 0 1px 20px rgba(0,0,0,0.06);
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-weight: 900;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+  }
+
+  .logo-birumen {
+    font-size: 1.05rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+  }
+
+  .logo-next {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    margin-top: -2px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--gray-700);
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover {
+    color: var(--black);
+  }
+
+  .nav-cta {
+    background: var(--black) !important;
+    color: var(--white) !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 4px;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    transition: opacity 0.2s;
+  }
+
+  .nav-cta:hover {
+    opacity: 0.8;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    padding: 10rem 2rem 6rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .hero-text h1 {
+    font-size: 2.6rem;
+    font-weight: 900;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-text h1 span {
+    display: inline;
+    background: linear-gradient(transparent 60%, var(--gray-100) 60%);
+    padding: 0 0.1em;
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--gray-700);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--black);
+    color: var(--white);
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    border: 2px solid var(--black);
+  }
+
+  .btn-primary:hover {
+    background: var(--white);
+    color: var(--black);
+  }
+
+  .btn-secondary {
+    display: inline-block;
+    background: transparent;
+    color: var(--black);
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 2px solid var(--gray-300);
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--black);
+  }
+
+  .hero-visual {
+    position: relative;
+  }
+
+  .hero-image-container {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: var(--gray-100);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Simulated real photo placeholder with industrial feel */
+  .hero-image-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(135deg, #d4d4d4 0%, #e8e8e8 30%, #f0f0f0 50%, #e0e0e0 70%, #c8c8c8 100%);
+  }
+
+  .hero-image-container::after {
+    content: '＊ 実際の現場写真が入ります';
+    position: absolute;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    font-size: 0.75rem;
+    color: var(--gray-500);
+    background: rgba(255,255,255,0.85);
+    padding: 0.3rem 0.8rem;
+    border-radius: 3px;
+  }
+
+  .hero-image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .hero-image-icon {
+    width: 60px;
+    height: 60px;
+    border: 2px solid var(--gray-500);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    color: var(--gray-500);
+  }
+
+  .hero-image-label {
+    font-size: 0.8rem;
+    color: var(--gray-500);
+    font-weight: 500;
+  }
+
+  .hero-stat {
+    position: absolute;
+    bottom: -1.5rem;
+    left: 2rem;
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    padding: 1rem 1.5rem;
+    border-radius: 6px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .hero-stat-number {
+    font-size: 1.8rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: 0.75rem;
+    color: var(--gray-700);
+    line-height: 1.4;
+  }
+
+
+  /* ===== PAIN SECTION ===== */
+  .pain {
+    padding: 8rem 2rem;
+    background: var(--gray-100);
+  }
+
+  .pain-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray-500);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+  }
+
+  .pain h2 {
+    font-size: 1.8rem;
+    font-weight: 900;
+    line-height: 1.5;
+    margin-bottom: 3.5rem;
+    max-width: 600px;
+  }
+
+  .pain-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .pain-card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+
+  .pain-card:hover {
+    border-color: var(--gray-300);
+  }
+
+  .pain-card-quote {
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.6;
+    margin-bottom: 0.8rem;
+    position: relative;
+    padding-left: 1rem;
+    border-left: 3px solid var(--black);
+  }
+
+  .pain-card-desc {
+    font-size: 0.85rem;
+    color: var(--gray-700);
+    line-height: 1.7;
+    padding-left: 1rem;
+  }
+
+
+  /* ===== PLATFORM OVERVIEW ===== */
+  .platform {
+    padding: 8rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .platform-header {
+    text-align: center;
+    margin-bottom: 5rem;
+  }
+
+  .platform h2 {
+    font-size: 1.8rem;
+    font-weight: 900;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+
+  .platform-sub {
+    font-size: 1rem;
+    color: var(--gray-700);
+    max-width: 560px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  /* Hub-and-spoke layout */
+  .platform-hub {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--gray-300);
+    border: 1px solid var(--gray-300);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+
+  .platform-tool {
+    background: var(--white);
+    padding: 2.5rem;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .platform-tool:hover {
+    background: var(--gray-100);
+  }
+
+  .tool-number {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--gray-500);
+    margin-bottom: 0.8rem;
+  }
+
+  .tool-name {
+    font-size: 1.25rem;
+    font-weight: 900;
+    margin-bottom: 0.6rem;
+  }
+
+  .tool-desc {
+    font-size: 0.88rem;
+    color: var(--gray-700);
+    line-height: 1.7;
+  }
+
+  .tool-tagline {
+    font-size: 0.78rem;
+    color: var(--gray-500);
+    margin-top: 1rem;
+    font-weight: 500;
+  }
+
+  .platform-center {
+    background: var(--black);
+    color: var(--white);
+    text-align: center;
+    padding: 2.5rem;
+    border-radius: 6px;
+  }
+
+  .platform-center .tool-number {
+    color: var(--gray-500);
+  }
+
+  .platform-center .tool-name {
+    color: var(--white);
+  }
+
+  .platform-center .tool-desc {
+    color: rgba(255,255,255,0.7);
+  }
+
+  .platform-center-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    color: var(--gray-500);
+    margin-bottom: 0.8rem;
+    font-weight: 700;
+  }
+
+  .platform-center h3 {
+    font-size: 1.25rem;
+    font-weight: 900;
+    margin-bottom: 0.6rem;
+  }
+
+  .platform-center p {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+  }
+
+  .platform-connect-text {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--gray-500);
+    margin-bottom: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  .connect-arrow {
+    display: block;
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--gray-300);
+    margin-bottom: 0.5rem;
+  }
+
+
+  /* ===== SHIFT FEATURE DEEP DIVE ===== */
+  .feature-spotlight {
+    padding: 8rem 2rem;
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .feature-spotlight-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .feature-spotlight .section-label {
+    color: var(--gray-500);
+  }
+
+  .feature-spotlight h2 {
+    font-size: 1.8rem;
+    font-weight: 900;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+  }
+
+  .feature-spotlight-desc {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.9;
+    margin-bottom: 2rem;
+  }
+
+  .feature-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .feature-step {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .feature-step-num {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  .feature-step-text {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.6;
+  }
+
+  .feature-step-text strong {
+    color: var(--white);
+    font-weight: 700;
+  }
+
+  .feature-visual {
+    aspect-ratio: 4/3;
+    background: var(--gray-900);
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Simulated UI mockup inside feature visual */
+  .mock-ui {
+    width: 85%;
+    height: 80%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .mock-ui-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .mock-ui-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .mock-ui-badge {
+    font-size: 0.6rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: rgba(220,60,60,0.2);
+    color: #e06060;
+    font-weight: 600;
+  }
+
+  .mock-ui-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 10px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 4px;
+    border-left: 3px solid transparent;
+  }
+
+  .mock-ui-row.filled {
+    border-left-color: rgba(255,255,255,0.15);
+  }
+
+  .mock-ui-row.empty {
+    border-left-color: #e06060;
+    background: rgba(220,60,60,0.05);
+  }
+
+  .mock-ui-row.resolving {
+    border-left-color: #60a0e0;
+    background: rgba(96,160,224,0.05);
+  }
+
+  .mock-ui-cell {
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .mock-ui-cell.date { width: 60px; font-weight: 600; color: rgba(255,255,255,0.7); }
+  .mock-ui-cell.property { flex: 1; }
+  .mock-ui-cell.name { width: 70px; }
+
+  .mock-ui-cell.status {
+    font-size: 0.58rem;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+
+  .status-ok { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.5); }
+  .status-empty { background: rgba(220,60,60,0.15); color: #e06060; }
+  .status-sending { background: rgba(96,160,224,0.15); color: #60a0e0; }
+
+
+  /* ===== NUMBERS ===== */
+  .numbers {
+    padding: 6rem 2rem;
+    background: var(--white);
+  }
+
+  .numbers-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .numbers h2 {
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin-bottom: 3rem;
+  }
+
+  .numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .number-card {
+    padding: 2rem 0;
+    border-top: 2px solid var(--black);
+  }
+
+  .number-card-value {
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.03em;
+  }
+
+  .number-card-unit {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .number-card-label {
+    font-size: 0.88rem;
+    color: var(--gray-700);
+    line-height: 1.6;
+    margin-top: 0.3rem;
+  }
+
+  .number-card-note {
+    font-size: 0.72rem;
+    color: var(--gray-500);
+    margin-top: 0.5rem;
+  }
+
+
+  /* ===== ONBOARDING ===== */
+  .onboarding {
+    padding: 8rem 2rem;
+    background: var(--gray-100);
+  }
+
+  .onboarding-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .onboarding h2 {
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+  }
+
+  .onboarding-sub {
+    font-size: 1rem;
+    color: var(--gray-700);
+    margin-bottom: 4rem;
+  }
+
+  .onboarding-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    text-align: left;
+  }
+
+  .onboarding-step {
+    position: relative;
+  }
+
+  .onboarding-step-num {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--gray-300);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .onboarding-step h3 {
+    font-size: 1.05rem;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+  }
+
+  .onboarding-step p {
+    font-size: 0.85rem;
+    color: var(--gray-700);
+    line-height: 1.7;
+  }
+
+
+  /* ===== ORIGIN STORY ===== */
+  .origin {
+    padding: 8rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .origin-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .origin h2 {
+    font-size: 1.6rem;
+    font-weight: 900;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+  }
+
+  .origin-text {
+    font-size: 0.92rem;
+    color: var(--gray-700);
+    line-height: 2;
+  }
+
+  .origin-text p {
+    margin-bottom: 1.2rem;
+  }
+
+  .origin-text p:last-child {
+    margin-bottom: 0;
+  }
+
+  .origin-photo {
+    aspect-ratio: 3/4;
+    background: var(--gray-100);
+    border-radius: 6px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .origin-photo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, #e0e0e0, #d0d0d0, #c8c8c8);
+  }
+
+  .origin-photo-caption {
+    position: relative;
+    font-size: 0.72rem;
+    color: var(--gray-500);
+    background: rgba(255,255,255,0.85);
+    padding: 0.3rem 0.8rem;
+    border-radius: 3px;
+  }
+
+  .origin-signature {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--gray-300);
+  }
+
+  .origin-signature-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+
+  .origin-signature-title {
+    font-size: 0.78rem;
+    color: var(--gray-500);
+  }
+
+
+  /* ===== DATA TRUST ===== */
+  .trust {
+    padding: 6rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .trust-inner {
+    border: 1px solid var(--gray-300);
+    border-radius: 6px;
+    padding: 3rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .trust-icon {
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--black);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+  }
+
+  .trust h3 {
+    font-size: 1.15rem;
+    font-weight: 900;
+    margin-bottom: 0.8rem;
+  }
+
+  .trust p {
+    font-size: 0.9rem;
+    color: var(--gray-700);
+    line-height: 1.8;
+  }
+
+
+  /* ===== PRICING PREVIEW ===== */
+  .pricing {
+    padding: 8rem 2rem;
+    background: var(--gray-100);
+  }
+
+  .pricing-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .pricing-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .pricing h2 {
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+  }
+
+  .pricing-sub {
+    font-size: 1rem;
+    color: var(--gray-700);
+    margin-bottom: 0;
+  }
+
+  /* Cost advantage banner */
+  .cost-advantage {
+    background: var(--black);
+    color: var(--white);
+    padding: 2.5rem 3rem;
+    border-radius: 6px;
+    margin-bottom: 2rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .cost-advantage h3 {
+    font-size: 1.2rem;
+    font-weight: 900;
+    margin-bottom: 0.6rem;
+    line-height: 1.5;
+  }
+
+  .cost-advantage p {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.8;
+  }
+
+  .cost-advantage-comparison {
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .cost-comparison-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--gray-500);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .cost-comparison-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .cost-theirs {
+    font-size: 1rem;
+    color: var(--gray-500);
+    text-decoration: line-through;
+    font-weight: 500;
+  }
+
+  .cost-arrow {
+    color: var(--gray-500);
+    font-size: 0.8rem;
+  }
+
+  .cost-ours {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .cost-ours-unit {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .cost-comparison-note {
+    font-size: 0.7rem;
+    color: var(--gray-500);
+    margin-top: 0.3rem;
+  }
+
+  /* Pricing example card */
+  .pricing-example {
+    background: var(--white);
+    border: 1px solid var(--gray-300);
+    border-radius: 6px;
+    padding: 2.5rem 3rem;
+    margin-bottom: 2rem;
+  }
+
+  .pricing-example h3 {
+    font-size: 1.1rem;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+  }
+
+  .pricing-example-desc {
+    font-size: 0.85rem;
+    color: var(--gray-700);
+    margin-bottom: 2rem;
+    line-height: 1.7;
+  }
+
+  .pricing-tiers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--gray-300);
+    border: 1px solid var(--gray-300);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+
+  .pricing-tier {
+    background: var(--white);
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .pricing-tier.highlight {
+    background: var(--gray-100);
+  }
+
+  .pricing-tier-range {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--gray-500);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+
+  .pricing-tier-price {
+    font-size: 1.8rem;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 0.2rem;
+  }
+
+  .pricing-tier-unit {
+    font-size: 0.75rem;
+    color: var(--gray-700);
+  }
+
+  .pricing-tier-per {
+    font-size: 0.7rem;
+    color: var(--gray-500);
+    margin-top: 0.3rem;
+  }
+
+  .pricing-note {
+    font-size: 0.78rem;
+    color: var(--gray-500);
+    text-align: right;
+  }
+
+  /* Other tools pricing */
+  .pricing-others {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .pricing-other-card {
+    background: var(--white);
+    border: 1px solid var(--gray-300);
+    border-radius: 6px;
+    padding: 2rem;
+  }
+
+  .pricing-other-name {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--gray-500);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.8rem;
+  }
+
+  .pricing-other-card h4 {
+    font-size: 1rem;
+    font-weight: 900;
+    margin-bottom: 0.4rem;
+  }
+
+  .pricing-other-card p {
+    font-size: 0.82rem;
+    color: var(--gray-700);
+    line-height: 1.6;
+  }
+
+  .pricing-other-price {
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--gray-100);
+  }
+
+  .pricing-cta {
+    text-align: center;
+    padding-top: 1rem;
+  }
+
+  .pricing-cta-note {
+    font-size: 0.82rem;
+    color: var(--gray-500);
+    margin-top: 0.8rem;
+  }
+
+
+  /* ===== FAQ ===== */
+  .faq {
+    padding: 6rem 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .faq h2 {
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin-bottom: 2.5rem;
+  }
+
+  .faq-item {
+    border-top: 1px solid var(--gray-300);
+    padding: 1.5rem 0;
+  }
+
+  .faq-item:last-child {
+    border-bottom: 1px solid var(--gray-300);
+  }
+
+  .faq-q {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .faq-q::after {
+    content: '+';
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--gray-500);
+    flex-shrink: 0;
+    margin-left: 1rem;
+  }
+
+  .faq-a {
+    font-size: 0.88rem;
+    color: var(--gray-700);
+    line-height: 1.8;
+    max-width: 640px;
+  }
+
+
+  /* ===== CTA FINAL ===== */
+  .cta-final {
+    padding: 8rem 2rem;
+    background: var(--black);
+    color: var(--white);
+    text-align: center;
+  }
+
+  .cta-final h2 {
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+
+  .cta-final p {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 2.5rem;
+  }
+
+  .cta-final .btn-primary {
+    background: var(--white);
+    color: var(--black);
+    border-color: var(--white);
+  }
+
+  .cta-final .btn-primary:hover {
+    background: transparent;
+    color: var(--white);
+  }
+
+
+  /* ===== FOOTER ===== */
+  footer {
+    padding: 3rem 2rem;
+    border-top: 1px solid var(--gray-100);
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: var(--gray-500);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 0.75rem;
+    color: var(--gray-500);
+    text-decoration: none;
+  }
+
+  .footer-links a:hover {
+    color: var(--black);
+  }
+
+
+  /* ===== ANIMATIONS ===== */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Stagger */
+  .fade-in:nth-child(2) { transition-delay: 0.1s; }
+  .fade-in:nth-child(3) { transition-delay: 0.2s; }
+  .fade-in:nth-child(4) { transition-delay: 0.3s; }
+
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 8rem 1.5rem 4rem;
+      min-height: auto;
+      gap: 2rem;
+    }
+
+    .hero-text h1 { font-size: 1.8rem; }
+
+    .hero-visual { order: -1; }
+
+    .pain-grid { grid-template-columns: 1fr; }
+
+    .feature-spotlight-inner { grid-template-columns: 1fr; gap: 2rem; }
+
+    .numbers-grid { grid-template-columns: 1fr; gap: 1rem; }
+
+    .onboarding-steps { grid-template-columns: 1fr; gap: 2rem; }
+
+    .pricing-cards { grid-template-columns: 1fr; }
+
+    .cost-advantage { grid-template-columns: 1fr; text-align: left; }
+    .cost-advantage-comparison { text-align: left; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1); }
+    .cost-comparison-row { justify-content: flex-start; }
+    .pricing-tiers { grid-template-columns: 1fr; }
+    .pricing-others { grid-template-columns: 1fr; }
+
+    .trust-inner { grid-template-columns: 1fr; }
+
+    .origin-inner { grid-template-columns: 1fr; }
+    .origin-photo { aspect-ratio: 16/9; order: -1; }
+
+    .nav-links { display: none; }
+
+    .footer-inner { flex-direction: column; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <div class="logo">
+      <span class="logo-birumen">ビルメン</span>
+      <span class="logo-next">NEXT</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#platform">プラットフォーム</a></li>
+      <li><a href="#pricing">料金</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#" class="nav-cta">無料で始める</a></li>
+    </ul>
+  </div>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text fade-in">
+    <div class="section-label">ビルメンNEXT</div>
+    <h1>私たちはビルメン会社です。<br>自分たちの現場で使うために、<br><span>このツールを作りました。</span></h1>
+    <p class="hero-sub">シフトの穴埋めにLINEで走り回り、検針値をExcelに転記し、見積もりの収支が追えない。その全部を、自分たちで解決したくて作った業務プラットフォームです。</p>
+    <div class="hero-ctas">
+      <a href="#" class="btn-primary">無料で始める</a>
+      <a href="#platform" class="btn-secondary">機能を見る</a>
+    </div>
+  </div>
+  <div class="hero-visual fade-in">
+    <div class="hero-image-container">
+      <div class="hero-image-overlay">
+        <div class="hero-image-icon">▶</div>
+        <span class="hero-image-label">デモ動画を見る</span>
+      </div>
+    </div>
+    <div class="hero-stat">
+      <div>
+        <div class="hero-stat-number">73<span class="number-card-unit">%</span></div>
+      </div>
+      <div class="hero-stat-label">シフト調整にかかる<br>時間の削減率</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- PAIN POINTS -->
+<section class="pain">
+  <div class="pain-inner">
+    <div class="section-label fade-in">私たちの現場で起きていたこと</div>
+    <h2 class="fade-in">全部、自分たちが<br>苦しんでいたことです</h2>
+    <div class="pain-grid">
+      <div class="pain-card fade-in">
+        <div class="pain-card-quote">「明日のA物件、清掃の人が足りない」</div>
+        <div class="pain-card-desc">LINE群で一人ずつ聞いて回る。返事が来ない。結局、自分で入ることに。</div>
+      </div>
+      <div class="pain-card fade-in">
+        <div class="pain-card-quote">「月末、検針値をExcelに打ち直す」</div>
+        <div class="pain-card-desc">現場でメモした数字を事務所で転記。先月の値と比較して、異常がないか目視で確認。</div>
+      </div>
+      <div class="pain-card fade-in">
+        <div class="pain-card-quote">「見積もり出したけど、その後が追えない」</div>
+        <div class="pain-card-desc">受注したのか、粗利はいくらだったのか。案件ごとの収支がファイルに埋もれている。</div>
+      </div>
+      <div class="pain-card fade-in">
+        <div class="pain-card-quote">「下請けさんのシフト、誰が管理してる？」</div>
+        <div class="pain-card-desc">複数の協力会社の作業員を、物件ごとに割り当て。担当者の頭の中にしか情報がない。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- PLATFORM OVERVIEW -->
+<section class="platform" id="platform">
+  <div class="platform-header fade-in">
+    <div class="section-label">プラットフォーム</div>
+    <h2>4つのツール、ひとつの基盤</h2>
+    <p class="platform-sub">全部、自分たちが毎日の業務で「これが欲しかった」と思って作ったものです。現場の入力が、そのまま経営データになります。</p>
+  </div>
+
+  <div class="platform-hub fade-in">
+    <div class="platform-tool">
+      <div class="tool-number">TOOL 01</div>
+      <div class="tool-name">作業管理</div>
+      <div class="tool-desc">日常清掃のシフト管理。会社横断で作業員をアサインし、空きがあれば自動で穴埋め候補にSMSを送信。</div>
+      <div class="tool-tagline">もうLINEで一人ずつ聞かなくていい</div>
+    </div>
+    <div class="platform-tool">
+      <div class="tool-number">TOOL 02</div>
+      <div class="tool-name">検針</div>
+      <div class="tool-desc">水道・ガスメーターの検針値をスマホで記録。前月比較、異常値の自動検知、報告書の自動生成。</div>
+      <div class="tool-tagline">手書きメモからの転記がゼロに</div>
+    </div>
+    <div class="platform-tool">
+      <div class="tool-number">TOOL 03</div>
+      <div class="tool-name">見積もり</div>
+      <div class="tool-desc">現場で見積もりを作成・送付。過去の単価実績を参照しながら、その場で提出。</div>
+      <div class="tool-tagline">事務所に戻らなくても見積もりが出せる</div>
+    </div>
+    <div class="platform-tool">
+      <div class="tool-number">TOOL 04</div>
+      <div class="tool-name">データハブ</div>
+      <div class="tool-desc">見積もりから案件管理、収益管理、会計データの流し込みまで。現場の入力が経営の数字に直結。</div>
+      <div class="tool-tagline">Excelの海から抜け出す</div>
+    </div>
+  </div>
+
+  <div class="connect-arrow">↓</div>
+  <div class="platform-center fade-in">
+    <div class="platform-center-label">すべてが、つながる</div>
+    <h3>現場の1タップが、経営データになる</h3>
+    <p>作業管理で記録した実績、検針で入力した数値、見積もりから始まった案件。<br>すべてがデータハブに集まり、物件ごと・案件ごとの収支が自動で見える化されます。</p>
+  </div>
+</section>
+
+
+<!-- SHIFT FEATURE SPOTLIGHT -->
+<section class="feature-spotlight">
+  <div class="feature-spotlight-inner">
+    <div class="fade-in">
+      <div class="section-label">注目機能</div>
+      <h2>会社横断の<br>シフト穴埋め</h2>
+      <p class="feature-spotlight-desc">これは外から見ているだけでは絶対に作れない機能です。多重下請け構造のビルメン業界で、A社の人、B社の人、個人事業主。毎日この調整をやっている私たちだから、何が必要かわかっていました。</p>
+      <div class="feature-steps">
+        <div class="feature-step">
+          <div class="feature-step-num">1</div>
+          <div class="feature-step-text"><strong>空きを自動検知</strong> — 翌日以降のシフトを常時スキャン。未アサインの枠を検出します。</div>
+        </div>
+        <div class="feature-step">
+          <div class="feature-step-num">2</div>
+          <div class="feature-step-text"><strong>候補者を自動抽出</strong> — 資格・スキル・稼働状況から、対応可能な作業員をリストアップ。</div>
+        </div>
+        <div class="feature-step">
+          <div class="feature-step-num">3</div>
+          <div class="feature-step-text"><strong>SMSで一斉打診</strong> — 候補者にSMSを自動送信。先着順で確定し、管理者に通知。</div>
+        </div>
+      </div>
+    </div>
+    <div class="feature-visual fade-in">
+      <div class="mock-ui">
+        <div class="mock-ui-header">
+          <span class="mock-ui-title">シフト状況 — 3月第2週</span>
+          <span class="mock-ui-badge">1件 未アサイン</span>
+        </div>
+        <div class="mock-ui-row filled">
+          <span class="mock-ui-cell date">3/10 月</span>
+          <span class="mock-ui-cell property">赤坂Kビル 日常清掃</span>
+          <span class="mock-ui-cell name">田中（A社）</span>
+          <span class="mock-ui-cell status status-ok">確定</span>
+        </div>
+        <div class="mock-ui-row filled">
+          <span class="mock-ui-cell date">3/10 月</span>
+          <span class="mock-ui-cell property">新宿Tタワー 日常清掃</span>
+          <span class="mock-ui-cell name">佐藤（B社）</span>
+          <span class="mock-ui-cell status status-ok">確定</span>
+        </div>
+        <div class="mock-ui-row empty">
+          <span class="mock-ui-cell date">3/11 火</span>
+          <span class="mock-ui-cell property">赤坂Kビル 日常清掃</span>
+          <span class="mock-ui-cell name">—</span>
+          <span class="mock-ui-cell status status-empty">未アサイン</span>
+        </div>
+        <div class="mock-ui-row resolving">
+          <span class="mock-ui-cell date"></span>
+          <span class="mock-ui-cell property" style="color: #60a0e0;">→ 候補3名にSMS送信済み</span>
+          <span class="mock-ui-cell name"></span>
+          <span class="mock-ui-cell status status-sending">対応中</span>
+        </div>
+        <div class="mock-ui-row filled">
+          <span class="mock-ui-cell date">3/11 火</span>
+          <span class="mock-ui-cell property">新宿Tタワー 日常清掃</span>
+          <span class="mock-ui-cell name">山田（個人）</span>
+          <span class="mock-ui-cell status status-ok">確定</span>
+        </div>
+        <div class="mock-ui-row filled">
+          <span class="mock-ui-cell date">3/12 水</span>
+          <span class="mock-ui-cell property">赤坂Kビル 日常清掃</span>
+          <span class="mock-ui-cell name">鈴木（A社）</span>
+          <span class="mock-ui-cell status status-ok">確定</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- NUMBERS -->
+<section class="numbers">
+  <div class="numbers-inner">
+    <div class="section-label fade-in">私たちの現場での実績</div>
+    <h2 class="fade-in">自分たちで使って、こう変わった</h2>
+    <div class="numbers-grid">
+      <div class="number-card fade-in">
+        <div class="number-card-value">73<span class="number-card-unit">%</span></div>
+        <div class="number-card-label">シフト調整時間の削減</div>
+        <div class="number-card-note">自社の現場で計測した実績値です</div>
+      </div>
+      <div class="number-card fade-in">
+        <div class="number-card-value">0<span class="number-card-unit">件</span></div>
+        <div class="number-card-label">検針値の転記ミス</div>
+        <div class="number-card-note">導入後6ヶ月間の実績</div>
+      </div>
+      <div class="number-card fade-in">
+        <div class="number-card-value">2<span class="number-card-unit">日</span></div>
+        <div class="number-card-label">月次締めの短縮</div>
+        <div class="number-card-note">経理担当者の残業が大幅に減少</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ONBOARDING -->
+<section class="onboarding">
+  <div class="onboarding-inner">
+    <div class="section-label fade-in">はじめかた</div>
+    <h2 class="fade-in">まず1物件で、試してください</h2>
+    <p class="onboarding-sub fade-in">無料プランで、すべての機能を1物件まで使えます。</p>
+    <div class="onboarding-steps">
+      <div class="onboarding-step fade-in">
+        <div class="onboarding-step-num">01</div>
+        <h3>アカウント作成</h3>
+        <p>メールアドレスだけで登録完了。最短30秒。</p>
+      </div>
+      <div class="onboarding-step fade-in">
+        <div class="onboarding-step-num">02</div>
+        <h3>物件を登録</h3>
+        <p>管理物件の名前と住所を入れるだけ。あとから何件でも追加できます。</p>
+      </div>
+      <div class="onboarding-step fade-in">
+        <div class="onboarding-step-num">03</div>
+        <h3>チームを招待</h3>
+        <p>作業員・協力会社をSMSやメールで招待。会社が違っても、同じ物件のチームとして管理。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ORIGIN STORY -->
+<section class="origin">
+  <div class="origin-inner">
+    <div class="fade-in">
+      <div class="section-label">なぜビルメン会社がソフトウェアを作ったのか</div>
+      <h2>既存のツールは、<br>現場を知らない人が<br>作ったものだった</h2>
+      <div class="origin-text">
+        <p>ビルメンNEXTを作ったのは、株式会社ノブシテック。グループ会社のアーバンビルシステムは、1987年の創業以来、東京都内を中心にビルの清掃・設備点検・営繕を手がけてきた会社です。</p>
+        <p>世の中には「ビルメン向け」を謳うソフトウェアがいくつもあります。でも使ってみると、現場の実態と合わない。多重下請けの構造を理解していない。メーターの前に立ったことがない人が設計したUIだとすぐわかる。そして何より、高い。</p>
+        <p>だから、自分たちで作ることにしました。ノブシテックはAIエージェントを全面活用した開発を専門とする会社です。大規模な開発チームを持たず、AIと少数精鋭で、アーバンビルシステムの現場が本当に必要としているツールを、現場で毎日テストしながら作り上げました。</p>
+        <p>開発コストが圧倒的に低いから、価格も圧倒的に安くできる。エンジニアを何十人も抱えている他社には、構造的に真似できない価格です。</p>
+      </div>
+      <div class="origin-signature">
+        <div class="origin-signature-name">株式会社ノブシテック × 株式会社アーバンビルシステム</div>
+        <div class="origin-signature-title">AI駆動開発 × 創業38年のビルメンテナンス現場</div>
+      </div>
+    </div>
+    <div class="origin-photo fade-in">
+      <span class="origin-photo-caption">＊ 実際の開発チーム・現場の写真</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- DATA TRUST -->
+<section class="trust" id="trust">
+  <div class="trust-inner fade-in">
+    <div class="trust-icon">🔒</div>
+    <div>
+      <h3>御社のデータは、御社だけのもの</h3>
+      <p>ビルメンNEXTは、各社のデータを完全に分離して管理しています。他社のデータを閲覧・利用することは、運営元のノブシテックおよびグループ会社のアーバンビルシステムを含め一切できません。アーバンビルシステムも一利用企業として同じ条件で利用しています。</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="pricing-inner">
+    <div class="pricing-header">
+      <div class="section-label fade-in">料金</div>
+      <h2 class="fade-in">業界の常識を変える価格設定</h2>
+      <p class="pricing-sub fade-in">私たちはAIエージェントを全面的に活用して開発しています。<br>大規模な開発チームを持たないから、この価格で提供できます。</p>
+    </div>
+
+    <!-- Cost advantage banner -->
+    <div class="cost-advantage fade-in">
+      <div>
+        <h3>エンジニアを何十人も抱えなくても、<br>良いソフトウェアは作れる</h3>
+        <p>ビルメンNEXTは、ノブシテックがAIコーディングエージェントを全面活用して開発しています。従来型の大規模開発チームではなく、AIと少数精鋭の体制だから、開発コストが構造的に低い。その分を価格に反映しました。大きな開発組織を持つ他社には、構造的に真似できない価格です。</p>
+      </div>
+      <div class="cost-advantage-comparison">
+        <div class="cost-comparison-label">検針サービスの場合</div>
+        <div class="cost-comparison-row">
+          <span class="cost-theirs">他社相場 ¥60,000〜</span>
+          <span class="cost-arrow">→</span>
+        </div>
+        <div class="cost-ours">¥6,000<span class="cost-ours-unit">〜/月</span></div>
+        <div class="cost-comparison-note">200メーターまで</div>
+      </div>
+    </div>
+
+    <!-- 検針 pricing example -->
+    <div class="pricing-example fade-in">
+      <h3>検針 — 料金の例</h3>
+      <p class="pricing-example-desc">使った分だけ。メーター数に応じたシンプルな従量課金です。</p>
+      <div class="pricing-tiers">
+        <div class="pricing-tier highlight">
+          <div class="pricing-tier-range">〜200メーター</div>
+          <div class="pricing-tier-price">¥6,000</div>
+          <div class="pricing-tier-unit">/月</div>
+          <div class="pricing-tier-per">1メーターあたり ¥30</div>
+        </div>
+        <div class="pricing-tier">
+          <div class="pricing-tier-range">〜300メーター</div>
+          <div class="pricing-tier-price">¥9,000</div>
+          <div class="pricing-tier-unit">/月</div>
+          <div class="pricing-tier-per">100メーター追加ごとに +¥3,000</div>
+        </div>
+        <div class="pricing-tier">
+          <div class="pricing-tier-range">〜500メーター</div>
+          <div class="pricing-tier-price">¥15,000</div>
+          <div class="pricing-tier-unit">/月</div>
+          <div class="pricing-tier-per">大規模物件もこの価格で</div>
+        </div>
+      </div>
+      <div class="pricing-note">＊ 他社同等サービスの相場：月額 ¥60,000〜¥100,000</div>
+    </div>
+
+    <!-- Other tools -->
+    <div class="pricing-others fade-in">
+      <div class="pricing-other-card">
+        <div class="pricing-other-name">作業管理</div>
+        <h4>シフト管理・穴埋め</h4>
+        <p>会社横断のシフト管理、自動穴埋めSMS送信</p>
+        <div class="pricing-other-price">詳細はお問い合わせ</div>
+      </div>
+      <div class="pricing-other-card">
+        <div class="pricing-other-name">見積もり</div>
+        <h4>現場で見積もり作成</h4>
+        <p>過去実績参照、即時送付</p>
+        <div class="pricing-other-price">詳細はお問い合わせ</div>
+      </div>
+      <div class="pricing-other-card">
+        <div class="pricing-other-name">データハブ</div>
+        <h4>案件収益・会計連携</h4>
+        <p>見積もりから収支管理、会計データの流し込み</p>
+        <div class="pricing-other-price">詳細はお問い合わせ</div>
+      </div>
+    </div>
+
+    <div class="pricing-cta fade-in">
+      <a href="#" class="btn-primary">まず検針から試してみる</a>
+      <p class="pricing-cta-note">初月無料。いつでも解約できます。</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <h2 class="fade-in">よくある質問</h2>
+  <div class="faq-item fade-in">
+    <div class="faq-q">運営会社はビルメン会社のグループと聞きましたが、競合にデータを見られませんか？</div>
+    <div class="faq-a">ビルメンNEXTの運営はノブシテック、グループ会社のアーバンビルシステムはビルメンテナンス事業を営んでいます。各社のデータは完全に分離されており、アーバンビルシステムを含めどの企業も他社のデータにアクセスすることはできません。アーバンビルシステムも一般の利用企業と全く同じ条件で利用しています。</div>
+  </div>
+  <div class="faq-item fade-in">
+    <div class="faq-q">今使っている管理ソフトと併用できますか？</div>
+    <div class="faq-a">はい。ビルメンNEXTは既存の業務フローを置き換えるのではなく、足りない部分を補う設計です。まず1物件で試していただき、合う部分から使い始めることをおすすめしています。</div>
+  </div>
+  <div class="faq-item fade-in">
+    <div class="faq-q">協力会社（下請け）の作業員も使えますか？</div>
+    <div class="faq-a">はい。会社をまたいで作業員を登録・管理できることが、ビルメンNEXTの大きな特長です。各社の所属情報は保持したまま、物件単位でチームを組むことができます。</div>
+  </div>
+  <div class="faq-item fade-in">
+    <div class="faq-q">ITに詳しくないスタッフでも使えますか？</div>
+    <div class="faq-a">ビルメンNEXTは、現場の作業員が毎日使うことを前提に設計されています。スマホの基本操作ができれば、特別な研修なしで使い始められます。</div>
+  </div>
+</section>
+
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <h2 class="fade-in">同じ苦労をしている方へ。<br>まず1物件で、試してみてください。</h2>
+  <p class="fade-in">私たちの現場を変えたツールが、あなたの現場でも役に立つはずです。</p>
+  <a href="#" class="btn-primary fade-in">無料で始める</a>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-copy">© 2026 ビルメンNEXT｜株式会社ノブシテック</div>
+    <ul class="footer-links">
+      <li><a href="#">利用規約</a></li>
+      <li><a href="#">プライバシーポリシー</a></li>
+      <li><a href="https://www.novshi-tech.com" target="_blank">ノブシテック</a></li>
+      <li><a href="https://www.urban-b.com" target="_blank">アーバンビルシステム</a></li>
+      <li><a href="#">お問い合わせ</a></li>
+    </ul>
+  </div>
+</footer>
+
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  });
+
+  // Intersection Observer for fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, {
+    threshold: 0.1,
+    rootMargin: '0px 0px -40px 0px'
+  });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
